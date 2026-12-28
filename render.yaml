@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: ns-store
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SITE_URL
+        value: https://ns-store.onrender.com
+      - key: ADMIN_EMAIL
+        value: admin@ns-store.com
+      - key: ADMIN_PASSWORD
+        value: NSAdmin@2026!
+      - key: DB_PATH
+        value: ./data/ns-store.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads
+      - key: GOOGLE_SITE_VERIFICATION
+        sync: false
+      - key: BING_SITE_VERIFICATION
+        sync: false
+      - key: INDEXNOW_KEY
+        sync: false
+    # NOTE: On a paid Render plan (Starter+), uncomment below to persist SQLite DB & uploaded images across redeploys:
+    # disk:
+    #   name: ns-store-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1
