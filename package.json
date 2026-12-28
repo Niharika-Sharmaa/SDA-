@@ -1,0 +1,31 @@
+{
+  "name": "ns-ecommerce",
+  "version": "1.0.0",
+  "description": "NS — Precision Tech & Modern Essentials full-stack e-commerce platform with Express, SQLite, Tailwind CSS, admin dashboard, and SEO-optimized technical blogs.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/tailwind.css --minify",
+    "build": "npm run build:css",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "watch:css": "tailwindcss -i ./src/styles/input.css -o ./public/css/tailwind.css --watch",
+    "seed": "node src/db/seed-cli.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
